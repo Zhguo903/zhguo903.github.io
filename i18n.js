@@ -47,6 +47,18 @@
     en: 'Zihan Guo — Curiosity, connected.',
     zh: '郭子涵 — 保持好奇，发现联系'
   };
+  const cvFiles = {
+    en: {
+      href: 'assets/GZH_CV.pdf?v=14b590e648',
+      language: 'en',
+      filename: 'Zihan_Guo_CV.pdf'
+    },
+    zh: {
+      href: 'assets/GZH_CV_ZH.pdf?v=adbc62cbc6',
+      language: 'zh-Hans',
+      filename: '郭子涵_中文版CV.pdf'
+    }
+  };
 
   function applyLanguage(next, announce = true) {
     language = next === 'zh' ? 'zh' : 'en';
@@ -54,6 +66,12 @@
     originalCopy.forEach((english, element) => {
       const key = element.dataset.i18n;
       element.innerHTML = language === 'zh' && Object.hasOwn(copy, key) ? copy[key] : english;
+    });
+    const cv = cvFiles[language];
+    document.querySelectorAll('[data-cv-link]').forEach(link => {
+      link.setAttribute('href', cv.href);
+      link.setAttribute('hreflang', cv.language);
+      if (link.hasAttribute('download')) link.setAttribute('download', cv.filename);
     });
     originalAria.forEach((english, element) => {
       element.setAttribute('aria-label', language === 'zh' ? ariaCopy[english] : english);
